@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landdive (LDive) — Windows 原生多模型 AI 桌面助手</title>
+  <meta name="description" content="Landdive (LDive)：Windows 原生多模型 AI 桌面助手。单 Rust EXE，15 家大模型预设一键切换，Win32 UIA 控件定位 #N 精准点击，点击穿透透明画布实时标注，三模式安全门控与双按 Esc 全局急停，支持本地 Ollama 与免费离线语音。">
+  <meta name="keywords" content="Landdive, LDive, Windows AI Agent, 桌面助手, 多模态大模型, UIA, 桌面自动化, OpenAI, Claude, Gemini, Ollama">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Landdive (LDive) — 让大模型看懂你的屏幕，安全地替你操作">
+  <meta property="og:description" content="Windows 原生多模型 AI 桌面助手：单 Rust EXE，15 家大模型一键切换，UIA #N 精准点击，点击穿透透明画布，三模式安全门控，双按 Esc 全局急停。">
+  <meta property="og:image" content="assets/wordmark.png">
+  <link rel="icon" type="image/png" href="assets/mark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Landdive 首页">
+        <img src="assets/mark.svg" alt="" class="brand-mark" width="30" height="30">
+        <span class="brand-name">Landdive</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#features">核心能力</a>
+        <a href="#architecture">四级提准</a>
+        <a href="#safety">三模式安全</a>
+        <a href="#models">模型生态</a>
+        <a href="#docs">文档</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-gh" href="https://github.com/JonePoon/landdive" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.69-3.88-1.35-3.88-1.35-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm" data-dl="zip" href="https://github.com/JonePoon/landdive/releases/download/v0.17.0/Landdive-v0.17.0-windows-x86_64.zip" target="_blank" rel="noopener"><span class="btn-label">下载 <span data-ver>v0.17.0</span></span></a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero-meta">
+          <span class="ver-chip"><span data-ver>v0.17.0</span> 已发布</span>
+          <span>Windows 10 / 11 x64</span>
+          <span>Rust 原生单 EXE</span>
+          <span>MIT 开源</span>
+        </p>
+
+        <h1>让大模型看懂你的屏幕，<br>安全地替你操作</h1>
+
+        <div class="hero-row">
+          <div class="hero-copy">
+            <p class="hero-lead">摆脱单一闭源模型绑定。Landdive 把实时桌面视觉、Win32 UIA 控件感知和点击穿透标注装进一个原生程序：15 家大模型预设一键切换，本地免费语音输入，双按 Esc 随时急停。</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" data-dl="zip" href="https://github.com/JonePoon/landdive/releases/download/v0.17.0/Landdive-v0.17.0-windows-x86_64.zip" target="_blank" rel="noopener"><span class="btn-label">下载 Windows 版 · <span data-ver>v0.17.0</span></span></a>
+              <a class="btn btn-outline btn-lg" href="https://github.com/JonePoon/landdive" target="_blank" rel="noopener">在 GitHub 查看源码</a>
+            </div>
+            <ul class="hero-facts">
+              <li>无需 Python 运行时</li>
+              <li>API Key 经 DPAPI 加密</li>
+              <li>本地 Ollama 免 Key</li>
+            </ul>
+          </div>
+
+          <figure class="hero-media">
+            <div class="window">
+              <div class="window-bar">
+                <span class="window-title">landdive.exe · Windows 11 实机录屏</span>
+                <span class="window-btns" aria-hidden="true">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span>
+              </div>
+              <img src="assets/demo-hero-windows.gif" alt="Landdive 在 Windows 11 桌面上把待办写进记事本并点击「保存」的实机录屏" width="960" height="540">
+            </div>
+            <figcaption>真实录屏：Landdive 在 Windows 11 上把待办写进记事本，再点「保存」。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK START -->
+    <section class="quickstart" aria-label="三步上手">
+      <div class="container">
+        <ol class="steps-row">
+          <li>
+            <span class="step-n" aria-hidden="true">1</span>
+            <div>
+              <h3>下载并启动</h3>
+              <p>解压后双击 <code>landdive.exe</code>，不需要安装运行环境。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n" aria-hidden="true">2</span>
+            <div>
+              <h3>选模型，填 Key</h3>
+              <p>选一个预设并填入 API Key，点「测试连接」。本地 Ollama 和 LM Studio 不需要 Key。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-n" aria-hidden="true">3</span>
+            <div>
+              <h3>呼出悬浮条</h3>
+              <p>按 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>，说出你的第一句话。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="section" id="features">
+      <div class="container split">
+        <div class="split-head">
+          <h2>看懂、定位、标注、执行，<br>一个原生程序全包</h2>
+          <p>不绑模型，不绑云端。该在本地做的在本地做，该确认的停下来问你。</p>
+        </div>
+
+        <ul class="feature-list">
+          <li>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="8" cy="8" r="3.2"/><circle cx="8" cy="24" r="3.2"/><circle cx="23" cy="16" r="3.2"/><path d="M11 9.6l8.9 4.8M11 22.4l8.9-4.8"/></svg>
+            </span>
+            <div>
+              <h3>模型自己选</h3>
+              <p>内置 15 家预设：OpenAI、Anthropic、Gemini、通义千问、豆包、Kimi、智谱 GLM、DeepSeek 等，支持原生 Tool Calling 与全协议 SSE 流式输出，随时切换；单任务费用到上限自动熔断。</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M6 11V6h5M26 11V6h-5M6 21v5h5M26 21v5h-5"/><circle cx="16" cy="16" r="4"/></svg>
+            </span>
+            <div>
+              <h3>认控件，不猜像素</h3>
+              <p>Win32 UI Automation 把可点控件编号成 #N，模型直接返回 <code>click_element(#3)</code>，按控件物理中心点击。密码框及其子树在读取前就被排除。</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="4" y="6" width="18" height="14" rx="2.5"/><path d="M17 15.5l10 4.2-4.2 1.4-1.4 4.2z"/></svg>
+            </span>
+            <div>
+              <h3>动手之前，先指给你看</h3>
+              <p>用 Win32 分层窗口在真实桌面之上画一层点击穿透的标注：框、圈、箭头和中文卡片鼠标都能穿过去，标注到时间自动消失。每一步都看得懂。</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4l11 6v12l-11 6-11-6V10z"/><path d="M5 10l11 6 11-6M16 16v12"/></svg>
+            </span>
+            <div>
+              <h3>一个 EXE 装下全部</h3>
+              <p>Rust 原生编译，单个 <code>landdive.exe</code> 直接运行。托盘常驻，全局热键 Alt+Shift+Space 随时呼出；更新包带 SHA-256 校验与自更新。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DARK PRODUCT BAND: architecture + safety -->
+    <div class="dark-zone">
+      <section class="section" id="architecture">
+        <div class="container">
+          <div class="band-head">
+            <h2>四级分拆，<br>把每一步交给最合适的一级</h2>
+            <p>不再让一次视觉推理同时负责拆步骤、找坐标和背快捷键。高频操作走本地规则，能认控件就不看像素，强模型只管规划。</p>
+          </div>
+
+          <div class="levels">
+            <article class="level">
+              <span class="lv-id">Level 1</span>
+              <h3>1ms 本地直达</h3>
+              <p>「打开记事本」「向下滚」「保存」这类单步指令由本地规则直接执行，不截图，也不花 Token。</p>
+              <span class="lv-meta">0 截图 · 0 Token</span>
+            </article>
+            <article class="level">
+              <span class="lv-id">Level 2</span>
+              <h3>UIA #N 精准命中</h3>
+              <p>模型返回 <code>click_element(#3)</code>，按控件物理中心点击，坐标不靠估。</p>
+              <span class="lv-meta">控件编号定位</span>
+            </article>
+            <article class="level">
+              <span class="lv-id">Level 3</span>
+              <h3>Planner + Grounder 分拆</h3>
+              <p>强模型负责规划和指认目标（<code>point("右上角设置")</code>），本地 UIA 或轻量定位模型负责算出准确坐标。</p>
+              <span class="lv-meta">强模型规划 · 小模型定位</span>
+            </article>
+            <article class="level">
+              <span class="lv-id">Level 4</span>
+              <h3>免费本地语音闭环</h3>
+              <p>Windows 原生离线 STT（兼容 whisper.cpp / SenseVoice）识别中文指令，SAPI 中文语音播报结果。</p>
+              <span class="lv-meta">零订阅语音成本</span>
+            </article>
+          </div>
+
+          <div class="flow" aria-label="执行链路">
+            <span>语音 / 文本</span><i aria-hidden="true">→</i>
+            <span>L1 本地路由</span><i aria-hidden="true">→</i>
+            <span class="flow-gate">安全门控</span><i aria-hidden="true">→</i>
+            <span>多模态模型</span><i aria-hidden="true">→</i>
+            <span>UIA #N / Grounder</span><i aria-hidden="true">→</i>
+            <span>画布与执行器</span>
+          </div>
+
+          <p class="band-note"><a class="link-light" href="https://github.com/JonePoon/landdive/blob/main/docs/architecture.md" target="_blank" rel="noopener">阅读系统架构文档</a></p>
+        </div>
+      </section>
+
+      <section class="section band-safety" id="safety">
+        <div class="container">
+          <div class="band-head">
+            <h2>三种模式，<br>和一个随时按得下的急停</h2>
+            <p>从只看不动到自动执行，权限分成三档；真正危险的那一下，交回给你确认。</p>
+          </div>
+
+          <div class="safety-grid">
+            <figure class="safety-media">
+              <div class="window window-on-dark">
+                <div class="window-bar">
+                  <span class="window-title">三模式切换与双 Esc 急停 · 实机录屏</span>
+                  <span class="window-btns" aria-hidden="true">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span>
+                </div>
+                <img src="assets/demo-modes-safety.gif" alt="Landdive 三种安全模式切换与双按 Esc 急停的实机录屏" width="960" height="470">
+              </div>
+            </figure>
+
+            <div class="modes">
+              <article class="mode mode-guide">
+                <header><h3>Guide</h3><span>只标注，不点击</span></header>
+                <p>输入被硬拦截。模型用蓝色实线框、箭头和中文卡片告诉你该怎么做，并配语音讲解。适合学习新软件和远程指导。</p>
+              </article>
+              <article class="mode mode-dry">
+                <header><h3>Dry-run</h3><span>只看预览，不执行</span></header>
+                <p>打算点击的位置用品牌橙虚线和预览标记画出来，先把计划「画」给你看，确认无误再切到 Drive。</p>
+              </article>
+              <article class="mode mode-drive">
+                <header><h3>Drive</h3><span>自动执行，高危先确认</span></header>
+                <p>常规操作直接完成；删除、支付、覆盖这类不可逆动作会弹出确认横幅并倒计时，超时自动拒绝。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="esc-bar">
+            <div class="esc-keys" aria-hidden="true"><kbd>Esc</kbd><span>+</span><kbd>Esc</kbd></div>
+            <div>
+              <h3>任意窗口连按两次 Esc，立即全局急停</h3>
+              <p>基于 WH_KEYBOARD_LL 底层键盘钩子，停止会话、松开所有按键并清除画布标注。不拦截单击 Esc，不影响正常输入。</p>
+            </div>
+          </div>
+
+          <p class="enterprise">
+            <span>企业部署可用 <code class="file-tag">policy.toml</code> 锁定域名白名单和可用模式，用 <code class="file-tag">audit.jsonl</code> 记录脱敏的操作日志，也可以通过 8 个标准 MCP 工具把桌面能力开放给外部 Agent。</span>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODELS -->
+    <section class="section" id="models">
+      <div class="container split models-grid">
+        <div>
+          <div class="split-head">
+            <h2>你的 Key，你的模型，你的电脑</h2>
+            <p>API Key 经 Windows DPAPI 加密后保存在本机 <code>%APPDATA%\landdive\config.toml</code>；日志和报错里的密钥统一脱敏为 <code>[REDACTED]</code>。</p>
+          </div>
+
+          <ul class="check-list">
+            <li>三种协议：OpenAI 兼容、Anthropic 原生、Gemini 原生</li>
+            <li>推理强度可调；第三方网关返回 400 时自动降级</li>
+            <li>单任务费用达到上限自动熔断</li>
+            <li>本地回环地址（Ollama / LM Studio）自动免 Key</li>
+          </ul>
+
+          <div class="providers" aria-label="15 家内置模型预设">
+            <span class="chip chip-brand">Landdive 云托管</span>
+            <span class="chip">OpenAI</span>
+            <span class="chip">Anthropic</span>
+            <span class="chip">Gemini</span>
+            <span class="chip">Gemini Live</span>
+            <span class="chip">通义千问</span>
+            <span class="chip">豆包</span>
+            <span class="chip">Kimi</span>
+            <span class="chip">智谱 GLM</span>
+            <span class="chip">硅基流动</span>
+            <span class="chip">DeepSeek</span>
+            <span class="chip">OpenRouter</span>
+            <span class="chip chip-local">Ollama<em>免 Key</em></span>
+            <span class="chip chip-local">LM Studio<em>免 Key</em></span>
+            <span class="chip">自定义兼容</span>
+          </div>
+
+          <div class="code-block">
+            <div class="cb-head">
+              <span>不用任何 API Key，先试离线演示</span>
+              <button class="copy-btn" data-copy=".\landdive.exe --mode windows --demo" type="button">复制</button>
+            </div>
+            <pre><code>.\landdive.exe --mode windows --demo</code></pre>
+          </div>
+        </div>
+
+        <figure class="models-media">
+          <div class="window">
+            <div class="window-bar">
+              <span class="window-title">模型预设与连通测试 · 实机录屏</span>
+              <span class="window-btns" aria-hidden="true">—&nbsp;&nbsp;□&nbsp;&nbsp;×</span>
+            </div>
+            <img src="assets/demo-providers-ui.gif" alt="Landdive 模型配置面板中 15 家厂商预设一键切换与连通测试的实机录屏" width="920" height="520">
+          </div>
+          <figcaption>15 家预设一键切换，本地 Ollama 免密直连。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD + DOCS -->
+    <section class="section section-download" id="download">
+      <div class="container">
+        <div class="dl-panel">
+          <div class="dl-main">
+            <h2>下载 Landdive for Windows</h2>
+            <p class="dl-lead">Windows 10 / 11 x64。当前已发布 <strong data-ver>v0.17.0</strong>，推荐安装版（含中文安装向导），也可下载便携版解压即用。</p>
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-lg" data-dl="setup" href="https://github.com/JonePoon/landdive/releases/download/v0.17.0/Landdive-0.17.0-x86_64-setup.exe" target="_blank" rel="noopener"><span class="btn-label">下载安装版 (.exe) · <span data-ver>v0.17.0</span></span></a>
+              <a class="btn btn-outline btn-lg" data-dl="zip" href="https://github.com/JonePoon/landdive/releases/download/v0.17.0/Landdive-v0.17.0-windows-x86_64.zip" target="_blank" rel="noopener"><span class="btn-label">便携版 (.zip)</span></a>
+              <a class="btn btn-outline btn-lg" data-dl="checksums" href="https://github.com/JonePoon/landdive/releases/download/v0.17.0/SHA256SUMS" target="_blank" rel="noopener">SHA-256 校验文件</a>
+            </div>
+            <p class="dl-note"><a class="link" data-dl="notes" href="https://github.com/JonePoon/landdive/releases/tag/v0.17.0" target="_blank" rel="noopener">查看 <span data-ver>v0.17.0</span> 版本说明</a></p>
+          </div>
+
+          <ol class="dl-steps">
+            <li>
+              <span class="n" aria-hidden="true">1</span>
+              <div><h4>解压并启动</h4><p>解压 zip，双击 <code>landdive.exe</code>。</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">2</span>
+              <div><h4>选模型，填 Key</h4><p>按 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> 呼出悬浮条，选预设、填 Key，点「测试连接」。本地 Ollama 免 Key。</p></div>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">3</span>
+              <div><h4>下达第一个任务</h4><p>先在 Guide 里看它怎么标注，再切到 Drive 让它执行。</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <div id="docs" class="docs">
+          <div class="code-block">
+            <div class="cb-head">
+              <span>从源码构建（Rust stable）</span>
+              <span class="cb-actions">
+                <button class="copy-btn" data-copy="git clone https://github.com/JonePoon/landdive.git &amp;&amp; cd landdive &amp;&amp; cargo build --release" type="button">复制</button>
+                <a class="copy-btn" href="https://github.com/JonePoon/landdive/blob/main/Cargo.toml" target="_blank" rel="noopener">查看 Cargo.toml</a>
+              </span>
+            </div>
+            <pre><code>git clone https://github.com/JonePoon/landdive.git &amp;&amp; cd landdive &amp;&amp; cargo build --release</code></pre>
+          </div>
+
+          <div class="doc-grid">
+            <a class="doc-link-card" href="https://github.com/JonePoon/landdive/blob/main/docs/providers.md" target="_blank" rel="noopener">
+              <h4>大模型接入指南</h4>
+              <p>15 家厂商预设、Base URL 与本地 Ollama / LM Studio 配置说明</p>
+            </a>
+            <a class="doc-link-card" href="https://github.com/JonePoon/landdive/blob/main/docs/windows-guide.md" target="_blank" rel="noopener">
+              <h4>Windows 安全指南</h4>
+              <p>UIPI 提权保护、UIA 密码框屏蔽与双 Esc 全局急停机制</p>
+            </a>
+            <a class="doc-link-card" href="https://github.com/JonePoon/landdive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
+              <h4>变更日志</h4>
+              <p>各版本新特性与工程改进记录</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-faq" id="faq">
+      <div class="container faq-wrap">
+        <h2>常见问题</h2>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Landdive 收费吗？</summary>
+            <p>客户端基于 MIT 协议开源。自带 API Key 调用云端模型由各厂商按用量计费；使用 Ollama / LM Studio 本地模型和 Windows 本地语音（STT / SAPI）完全免费。</p>
+          </details>
+          <details class="faq-item">
+            <summary>会把密码框里的内容读进去吗？</summary>
+            <p>不会。UIA 控件树严格屏蔽密码框及其子树；API Key 通过 Windows DPAPI 加密保存在本机 <code>%APPDATA%\landdive\config.toml</code>，日志和报错自动脱敏。</p>
+          </details>
+          <details class="faq-item">
+            <summary>它操作失控了怎么停？</summary>
+            <p>在任意窗口连按两次 <kbd>Esc</kbd> 立即全局急停、松开按键并清空画布；也可以随时切到 Guide（只标注）或 Dry-run（只预览）模式，不让它自动执行。</p>
+          </details>
+          <details class="faq-item">
+            <summary>支持 macOS 或 Linux 吗？</summary>
+            <p>当前深度适配 Windows 10 / 11 x64。截屏、UIA、全局热键和语音都使用 Windows 原生实现，在 Windows 上体验最完整。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="foot-wrap">
+        <div class="foot-brand">
+          <img src="assets/wordmark-dark.svg" alt="Landdive (LDive)" width="468" height="120">
+          <p>Windows 原生多模型 AI 桌面助手。看懂屏幕、精准定位、透明标注、安全急停。</p>
+        </div>
+        <div class="foot-cols">
+          <div>
+            <h5>项目</h5>
+            <a href="https://github.com/JonePoon/landdive" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a href="https://github.com/JonePoon/landdive/releases" target="_blank" rel="noopener">版本发布</a>
+            <a href="https://github.com/JonePoon/landdive/issues" target="_blank" rel="noopener">问题反馈</a>
+            <a href="https://github.com/JonePoon/landdive/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a>
+          </div>
+          <div>
+            <h5>文档</h5>
+            <a href="https://github.com/JonePoon/landdive/blob/main/docs/providers.md" target="_blank" rel="noopener">大模型接入指南</a>
+            <a href="https://github.com/JonePoon/landdive/blob/main/docs/architecture.md" target="_blank" rel="noopener">系统架构</a>
+            <a href="https://github.com/JonePoon/landdive/blob/main/docs/windows-guide.md" target="_blank" rel="noopener">Windows 安全指南</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© 2026 Landdive · MIT License</span>
+        <span>纯静态页面，无追踪脚本</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
